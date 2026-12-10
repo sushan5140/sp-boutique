@@ -20,6 +20,27 @@
 /* Static stage only. Future cloth choreography mounts here. */
 .hero__stage{position:relative;min-height:clamp(390px,42vw,600px);isolation:isolate;background:var(--linen);overflow:hidden;align-self:stretch}.hero__field{position:absolute;inset:0 0 0 49%;background:var(--coral)}.hero__arch{position:absolute;inset:11% 11% 0 14%;background:var(--sand);border-radius:50% 50% 0 0 / 44% 44% 0 0;border:1px solid rgba(41,39,36,.08)}.hero__folio{position:absolute;bottom:22px;left:24px;right:24px;display:flex;justify-content:space-between;font:600 10px/1 var(--body);letter-spacing:.18em}
 @media(max-width:900px){.hero__layout{gap:24px}.hero h1{font-size:clamp(3rem,6.5vw,5.2rem)}}@media(max-width:760px){.header__inner{min-height:64px}.wordmark{font-size:16px;letter-spacing:.1em;gap:9px}.wordmark img{width:28px;height:28px}.header__nav{gap:10px}.header__nav .home-link{display:none}.header__nav .button{padding:9px 12px;min-height:40px;font-size:12px}.hero{padding:36px 0 40px}.hero__layout{grid-template-columns:1fr;min-height:0;gap:26px}.hero__copy{padding:0}.hero h1{font-size:clamp(3.35rem,11.5vw,5.3rem)}.hero__stage{min-height:clamp(220px,55vw,380px)}.hero__folio{bottom:16px;left:16px;right:16px}}
+
+/* P1.M1 — live silk surface. No images, video or external animation runtime. */
+.header{position:sticky;top:0;z-index:10}
+#home{position:relative;min-height:152svh}
+.hero{position:sticky;top:74px;padding:clamp(24px,3vw,48px) 0 clamp(30px,4vw,56px)}
+.hero__layout{min-height:calc(100svh - 74px - clamp(54px,7vw,104px));grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(12px,2vw,36px)}
+.hero__stage{min-height:clamp(380px,43vw,650px);background:transparent;overflow:visible}
+.hero__stage::before{content:"";position:absolute;inset:5% 3% 8% 8%;background:var(--linen);border-radius:48% 48% 0 0 / 41% 41% 0 0;opacity:.7}
+.hero__stage::after{content:"";position:absolute;left:13%;right:12%;bottom:6%;height:12%;background:radial-gradient(ellipse,rgba(65,39,30,.17),transparent 70%);filter:blur(8px);pointer-events:none}
+#silk-canvas{display:block;position:absolute;inset:0;width:100%;height:100%;z-index:1;opacity:0;pointer-events:none}
+.hero__stage[data-renderer="webgl"] #silk-canvas{opacity:1}
+.hero__stage .hero__field,.hero__stage .hero__arch{display:none}
+.hero__folio{z-index:2;bottom:12px;left:10px;right:10px;pointer-events:none}
+.motion-guide{margin-top:23px;display:flex;align-items:center;gap:12px;font:500 10px/1.4 var(--body);text-transform:uppercase;letter-spacing:.13em;color:var(--muted)}
+.motion-guide::before{content:"";height:1px;width:36px;background:var(--coral)}
+.motion-guide a{text-decoration:none;color:inherit}
+.silk-progress{display:block;height:1px;width:54px;background:var(--line);overflow:hidden}
+.silk-progress i{height:1px;background:var(--accent);display:block;transform-origin:left;transform:scaleX(0)}
+@media(max-width:760px){#home{min-height:0;padding-bottom:12svh}.hero{position:relative;top:0;padding:32px 0 24px}.hero__layout{min-height:0;grid-template-columns:1fr;gap:8px}.hero__stage{min-height:clamp(275px,77vw,420px)}.hero__stage::before{inset:8% 10% 6%}.motion-guide{margin-top:15px}}
+@media(prefers-reduced-motion:reduce){#home{min-height:0;padding-bottom:0}.hero{position:relative;top:0}.motion-guide{display:none}}
+
 </style>
 </head>
 <body>
@@ -27,10 +48,102 @@
 <header class="header"><div class="wrap header__inner"><a class="wordmark" href="#home" aria-label="SP Boutique home"><img src="assets/logo.png" alt="" width="34" height="34">SP Boutique</a><nav class="header__nav" aria-label="Main navigation"><a class="home-link" href="#home">Home</a><a class="button" href="https://wa.me/919848054521" target="_blank" rel="noopener noreferrer">WhatsApp <span aria-hidden="true">↗</span></a></nav></div></header>
 <main id="home">
 <section class="hero" aria-labelledby="heroTitle"><div class="wrap hero__layout">
-<div class="hero__copy"><p class="hero__kicker">Custom stitching studio <span aria-hidden="true">—</span> Tandur</p><h1 id="heroTitle">Made for you.<em>Crafted with care.</em></h1><p class="hero__lede">From everyday kurtis to festive lehengas, we stitch the styles you love to fit your wardrobe, your way.</p><div class="hero__actions"><a class="button" href="https://wa.me/919848054521" target="_blank" rel="noopener noreferrer">Enquire on WhatsApp <span aria-hidden="true">↗</span></a></div><p class="hero__sign">Tailored in Tandur. Worn everywhere.</p></div>
-<div class="hero__stage" id="cloth-stage" aria-hidden="true"><div class="hero__field"></div><div class="hero__arch"></div><div class="hero__folio"><span>SP / ATELIER</span><span>01</span></div></div>
+<div class="hero__copy"><p class="hero__kicker">Custom stitching studio <span aria-hidden="true">—</span> Tandur</p><h1 id="heroTitle">Made for you.<em>Crafted with care.</em></h1><p class="hero__lede">From everyday kurtis to festive lehengas, we stitch the styles you love to fit your wardrobe, your way.</p><div class="hero__actions"><a class="button" href="https://wa.me/919848054521" target="_blank" rel="noopener noreferrer">Enquire on WhatsApp <span aria-hidden="true">↗</span></a></div><p class="hero__sign">Tailored in Tandur. Worn everywhere.</p><div class="motion-guide" aria-hidden="true"><span>Scroll to unfold</span><span class="silk-progress"><i id="silk-progress-fill"></i></span></div></div>
+<div class="hero__stage" id="cloth-stage" aria-hidden="true"><canvas id="silk-canvas" aria-hidden="true"></canvas><div class="hero__folio"><span>SP / ATELIER</span><span>01</span></div></div>
 </div></section>
 <!-- New V2 sections will be built here, from scratch. -->
 </main>
+<script id="silk-motion">
+(function(){
+"use strict";
+const canvas=document.getElementById("silk-canvas"),stage=document.getElementById("cloth-stage"),home=document.getElementById("home"),bar=document.getElementById("silk-progress-fill");
+const reduced=matchMedia("(prefers-reduced-motion: reduce)");
+let gl=null,frame=0,visible=true,failed=false,progress=0,px=0,py=0,tpx=0,tpy=0,last=0;
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+function fallback(){failed=true;cancelAnimationFrame(frame);stage.dataset.renderer="static";document.querySelector(".motion-guide")?.setAttribute("hidden","");home.style.minHeight="0";document.querySelector(".hero").style.position="relative";document.querySelector(".hero").style.top="0"}
+try{
+gl=canvas.getContext("webgl",{alpha:true,antialias:true,premultipliedAlpha:false,preserveDrawingBuffer:false,powerPreference:"low-power"});
+if(!gl){fallback();return}
+const vs=`
+precision highp float;
+attribute vec2 aUV;
+uniform float uTime,uScroll,uAspect;
+uniform vec2 uPointer;
+varying vec2 vUV;
+varying vec3 vN,vP;
+vec3 surface(vec2 q){
+ float u=q.x, v=q.y-.5;
+ float p=uScroll;
+ float t=uTime;
+ float sweep=sin(u*3.14159);
+ float phase=v*18.0+u*5.7-t*.72+p*2.7;
+ float fold=sin(phase)*.105 + sin(v*36.0-u*7.5+t*.43)*.031;
+ float width=mix(.92,1.23,p)*(0.75+0.25*sweep);
+ float x=.88-1.61*u+.24*sin(u*5.1+p*1.8)+.39*p*(u-.3);
+ float y=.98-1.9*u+.18*sin(u*5.0+.6)+.17*p;
+ x+=v*width*1.42; y-=v*width*.88;
+ float ripple=sin(u*11.0+v*6.0-t*.85)*.022;
+ x+=fold*.32+ripple+uPointer.x*.045*sweep;
+ y+=fold*.38+uPointer.y*.05*sweep;
+ float z=fold*(.8+.35*sweep)+.16*sin(u*5.4+v*2.5+p*1.6)+.025*sin(t*.55+u*7.0);
+ return vec3(x,y,z);
+}
+void main(){
+ vec3 p=surface(aUV);
+ vec3 du=surface(aUV+vec2(.001,0.))-surface(aUV-vec2(.001,0.));
+ vec3 dv=surface(aUV+vec2(0.,.001))-surface(aUV-vec2(0.,.001));
+ vN=normalize(cross(du,dv));vP=p;vUV=aUV;
+ float perspective=1.0-p.z*.23;
+ vec2 screen=p.xy/perspective;
+ screen.x/=max(1.0,uAspect*.85);
+ gl_Position=vec4(screen, -p.z*.55,1.);
+}`;
+const fs=`
+precision mediump float;
+varying vec2 vUV;
+varying vec3 vN,vP;
+void main(){
+ vec3 n=normalize(vN);
+ if(n.z<0.0)n=-n;
+ vec3 l=normalize(vec3(-.55,.75,1.0));
+ vec3 h=normalize(l+vec3(0.,0.,1.));
+ float d=max(dot(n,l),0.);
+ float sheen=pow(max(dot(n,h),0.),13.);
+ float grazing=pow(1.-abs(n.z),2.);
+ vec3 deep=vec3(.27,.105,.10);
+ vec3 base=vec3(.72,.365,.325);
+ vec3 pale=vec3(.98,.74,.64);
+ vec3 c=mix(deep,base,smoothstep(.02,.90,d));
+ c=mix(c,pale,sheen*.58+grazing*.10);
+ float weave=sin(vUV.x*900.)*sin(vUV.y*470.);
+ c+=weave*.013;
+ float edge=min(vUV.y,1.-vUV.y);
+ c=mix(c,vec3(.58,.31,.23)*(.55+d*.6),1.-smoothstep(.004,.014,edge));
+ gl_FragColor=vec4(clamp(c,0.,1.),1.);
+}`;
+function shader(type,code){const x=gl.createShader(type);gl.shaderSource(x,code);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(x));return x}
+const program=gl.createProgram();gl.attachShader(program,shader(gl.VERTEX_SHADER,vs));gl.attachShader(program,shader(gl.FRAGMENT_SHADER,fs));gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));gl.useProgram(program);
+const W=96,H=52,uv=[],indices=[];
+for(let i=0;i<=W;i++)for(let j=0;j<=H;j++)uv.push(i/W,j/H);
+for(let i=0;i<W;i++)for(let j=0;j<H;j++){const k=i*(H+1)+j;indices.push(k,k+H+1,k+1,k+1,k+H+1,k+H+2)}
+const vb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,vb);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(uv),gl.STATIC_DRAW);
+const loc=gl.getAttribLocation(program,"aUV");gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+const ib=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(indices),gl.STATIC_DRAW);
+const U={time:gl.getUniformLocation(program,"uTime"),scroll:gl.getUniformLocation(program,"uScroll"),aspect:gl.getUniformLocation(program,"uAspect"),pointer:gl.getUniformLocation(program,"uPointer")};
+gl.enable(gl.DEPTH_TEST);gl.clearColor(0,0,0,0);
+function resize(){const box=stage.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,1.65),w=Math.max(1,Math.round(box.width*dpr)),h=Math.max(1,Math.round(box.height*dpr));if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;gl.viewport(0,0,w,h)}return w/h}
+function scroll(){const range=Math.max(120,home.offsetHeight-innerHeight+74);return clamp(-home.getBoundingClientRect().top/range,0,1)}
+function render(now){frame=0;if(failed||document.hidden||!visible)return;const dt=Math.min(50,last?now-last:16);last=now;const ease=1-Math.exp(-dt/90);const target=reduced.matches?0:scroll();progress+=(target-progress)*ease;px+=(tpx-px)*ease;py+=(tpy-py)*ease;const aspect=resize();gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniform1f(U.time,reduced.matches?0:now*.001);gl.uniform1f(U.scroll,reduced.matches?0:progress);gl.uniform1f(U.aspect,aspect);gl.uniform2f(U.pointer,reduced.matches?0:px,reduced.matches?0:py);gl.drawElements(gl.TRIANGLES,indices.length,gl.UNSIGNED_SHORT,0);if(bar)bar.style.transform="scaleX("+progress+")";stage.dataset.renderer="webgl";if(!reduced.matches)frame=requestAnimationFrame(render)}
+function wake(){if(!frame&&!failed&&visible&&!document.hidden)frame=requestAnimationFrame(render)}
+if("IntersectionObserver" in window)new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(visible)wake();else{cancelAnimationFrame(frame);frame=0;last=0}},{threshold:0}).observe(stage);
+window.addEventListener("resize",wake,{passive:true});window.addEventListener("scroll",wake,{passive:true});
+window.addEventListener("pointermove",e=>{if(e.pointerType!=="mouse")return;tpx=clamp(e.clientX/innerWidth*2-1,-1,1);tpy=clamp(1-e.clientY/innerHeight*2,-1,1)},{passive:true});
+document.addEventListener("visibilitychange",()=>{if(document.hidden){cancelAnimationFrame(frame);frame=0;last=0}else wake()});
+reduced.addEventListener?.("change",()=>{cancelAnimationFrame(frame);frame=0;wake()});
+canvas.addEventListener("webglcontextlost",e=>{e.preventDefault();fallback()});
+wake();
+}catch(e){console.warn("SPB silk renderer unavailable",e);fallback()}
+})();
+</script>
 </body>
 </html>
