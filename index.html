@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SP Boutique, Tandur — Sarees, blouses and custom stitching</title>
 <meta name="description" content="SP Boutique in Adarsh Nagar, Tandur. Browse sarees, blouses, half sarees, suits and gowns, design your own outfit and ask the price on WhatsApp. Stitching, alterations and tailoring classes.">
-<meta name="theme-color" content="#002544">
+<meta name="theme-color" content="#F6F3ED">
 <meta property="og:type" content="website">
 <meta property="og:title" content="SP Boutique — Stitched in Tandur, worn everywhere">
 <meta property="og:description" content="Sarees, blouses, half sarees and suits. Pick a design and ask the price on WhatsApp.">
@@ -22,6 +22,133 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ClothingStore","name":"SP Boutique","slogan":"Stitched in Tandur, worn everywhere","telephone":"+919848054521","image":"assets/shopfront.jpg","address":{"@type":"PostalAddress","streetAddress":"Adarsh Nagar","addressLocality":"Tandur","addressRegion":"Telangana","postalCode":"501141","addressCountry":"IN"},"sameAs":["https://www.instagram.com/sp_boutique_tandur"]}
 </script>
+<style id="atelier-v2-static-layout">
+
+/* SP Boutique V2 / P1.R — static editorial layout.
+   Base: the actual Nov 19 preview; no new garment art or cloth animation.
+   Existing JS, catalogue, links and controls remain untouched. */
+:root {
+ --atelier-ivory:#F6F3ED;--atelier-linen:#E7DFD3;--atelier-coral:#BA786E;
+ --atelier-sage:#E4E9DF;--atelier-sand:#E8D8C2;--atelier-studio:#FAF9F6;
+ --atelier-blush:#F0E5E1;--atelier-ink:#292724;--atelier-accent:#83483F;
+ --navy:var(--atelier-ink);--navy-2:#453A33;--ink:var(--atelier-ink);
+ --muted:#625950;--coral:var(--atelier-coral);--coral-deep:var(--atelier-accent);
+ --coral-soft:#E9C9C0;--blush:var(--atelier-blush);--paper:var(--atelier-ivory);
+ --mist:var(--atelier-linen);--line:rgba(41,39,36,.16);--line-strong:rgba(41,39,36,.32);
+ --display:"Cormorant Garamond",Georgia,serif;--body:"DM Sans",system-ui,sans-serif;
+ --wrap:1320px;--gut:clamp(20px,5vw,76px);--sec:clamp(48px,6vw,96px);
+ --r-s:4px;--r-m:6px;--r-l:8px;
+}
+body {background:var(--atelier-ivory);color:var(--atelier-ink);font-family:var(--body)}
+.top {inset:0 0 auto;background:var(--atelier-ivory);border-bottom:1px solid var(--line);pointer-events:auto}
+.top .top__pill {width:min(100% - 2 * var(--gut),var(--wrap));height:74px;padding:0;gap:16px;background:transparent;border:0;border-radius:0;box-shadow:none;backdrop-filter:none}
+.top .brand__name {color:var(--atelier-ink);font:600 clamp(15px,1.6vw,22px)/1 var(--display);letter-spacing:.18em}
+.top .mark {width:38px;height:38px;border:0}
+.top .nav a {font-size:13px;color:var(--atelier-ink);border-radius:0;padding:12px}
+.top .nav a[aria-current="true"] {color:var(--atelier-accent)}
+.top .nav__ind {background:var(--atelier-blush);border-radius:0}
+.top .listbtn {background:transparent;border-color:var(--line);color:var(--atelier-ink)}
+.btn.btn--navy,.btn.btn--ring,.btn.btn--ghost {border-radius:2px}
+.btn.btn--navy {background:var(--atelier-ink);color:#fff}
+.btn.btn--navy:hover {background:#51423B}
+.btn.btn--ring {border-color:#9D8278;color:var(--atelier-ink);background:transparent}
+.btn.btn--ring:hover {background:var(--atelier-blush)}
+.hero.hero--editorial.hero--immersive {background:var(--atelier-ivory);padding:clamp(108px,9vw,138px) 0 clamp(65px,7vw,108px);min-height:clamp(610px,50vw,760px);position:relative;isolation:isolate}
+.hero.hero--immersive::before {display:none}
+.hero.hero--immersive::after {content:"";position:absolute;left:-5%;bottom:-1px;width:110%;height:clamp(25px,4vw,56px);background:var(--atelier-linen);border-radius:52% 48% 0 0 / 60% 100% 0 0;z-index:3;pointer-events:none}
+.hero.hero--immersive .hero__scene {inset:74px 0 0 50%;background:var(--atelier-linen)}
+.hero.hero--immersive .hero__scene-image {width:100%;height:100%;object-fit:cover;object-position:center 44%;filter:none}
+.hero.hero--immersive .hero__grid {min-height:clamp(405px,35vw,520px);align-items:center}
+.hero.hero--immersive .hero__copy {width:48%;max-width:660px;padding:0 clamp(10px,2vw,30px) 0 0}
+.hero.hero--immersive .hero__copy h1 {font:500 clamp(3.6rem,6.2vw,6.65rem)/.91 var(--display);max-width:12ch;color:var(--atelier-ink);letter-spacing:-.043em;text-wrap:normal}
+.hero.hero--immersive .hero__copy h1 em {color:var(--atelier-accent);font-style:italic}
+.hero.hero--immersive .hero__place {font:600 11px/1.4 var(--body);letter-spacing:.17em;color:var(--atelier-ink);margin-bottom:22px}
+.hero.hero--immersive .hero__lede,.hero.hero--immersive .hero__sign {color:var(--muted)}
+.hero.hero--immersive .hero__benefits {color:var(--atelier-ink)}
+.hero.hero--immersive .hero__benefits span {color:var(--muted)}
+.hero.hero--immersive .hero__cta .btn {border-radius:2px;font-size:13px;min-height:48px}
+.hero.hero--immersive .hero__cta .btn--ring {border-color:#A58A7F;color:var(--atelier-ink)}
+.hero.hero--immersive .hero__copy > * {animation:none}
+#collections.sec {background:var(--atelier-linen);padding:clamp(42px,5vw,72px) 0 0;overflow:clip}
+#collections .sec__head {margin-bottom:24px;align-items:end}
+#collections .sec__head h2,.studio .studio__intro h2,.craft #craftTitle,.visit #visitTitle {font:500 clamp(3rem,5vw,5.1rem)/.94 var(--display);letter-spacing:-.035em;color:var(--atelier-ink)}
+#collections .sec__head p,.spb-garment-chooser__intro p {color:var(--muted)}
+#collections .sec__head h2::before {content:"01 / THE WARDROBE";display:block;font:600 10px/1.5 var(--body);letter-spacing:.19em;margin-bottom:12px;color:var(--atelier-accent)}
+.spb-garment-chooser {margin:28px 0 42px}
+.spb-garment-chooser .spb-garment-chooser__head {margin-bottom:24px}
+.spb-garment-chooser .spb-garment-chooser__intro h3 {font:500 clamp(2rem,3.1vw,3rem)/1 var(--display);color:var(--atelier-ink)}
+.spb-chooser-links .spb-chooser-jump {border-color:var(--line-strong);background:transparent;color:var(--atelier-ink);border-radius:2px}
+.spb-garment-chooser .spb-garment-grid {display:grid;grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:minmax(174px,20%);gap:clamp(10px,1.3vw,18px);overflow-x:auto;scroll-snap-type:x proximity;padding:10px 3px 18px;max-width:none;scrollbar-color:#A88C80 transparent;scrollbar-width:thin}
+.spb-garment-grid .spb-garment-card {scroll-snap-align:start}
+.spb-garment-grid .spb-garment-card>a {background:transparent;border:0;border-radius:0;box-shadow:none}
+.spb-garment-grid .spb-garment-card>a:hover {box-shadow:none}
+.spb-garment-grid .spb-garment-card img {aspect-ratio:3/4;border-radius:46% 46% 1px 1px / 27% 27% 1px 1px;background:#D7C8B7;object-fit:cover}
+.spb-garment-grid .spb-garment-card__content {min-height:54px;border-bottom:1px solid var(--line);padding:10px 2px;align-items:start}
+.spb-garment-grid .spb-garment-card__content span:first-child {font:600 18px/1.05 var(--display);color:var(--atelier-ink)}
+.spb-garment-grid .spb-garment-card__content span:last-child {color:var(--atelier-accent)}
+#collections .spb-styles {position:relative;isolation:isolate;border:0;padding:clamp(44px,5vw,76px) 0;margin:0}
+#collections .spb-styles::before {content:"";position:absolute;z-index:-1;inset:0 calc(-1 * max(6vw, (100vw - 1320px)/2 + 2px));background:var(--atelier-sage);pointer-events:none}
+#collections .spb-styles__intro h3,#collections .spb-styles__group-head h4 {color:var(--atelier-ink);font-family:var(--display)}
+#collections .spb-styles__eyebrow,#collections .spb-style-card__cta {color:var(--atelier-accent)}
+#collections .spb-styles__count {color:var(--muted);border-color:var(--line);background:transparent}
+#collections .spb-style-card>a {border:0;border-radius:0;background:transparent;box-shadow:none}
+#collections .spb-style-card>a:hover {box-shadow:none}
+#collections .spb-style-card__visual {border-radius:1px;background:#D8D6CA}
+#collections .spb-style-card__body {padding:13px 2px 18px;min-height:132px;border-bottom:1px solid var(--line);background:transparent}
+#collections .spb-style-card__body h5 {font-family:var(--display);color:var(--atelier-ink)}
+#collections .spb-style-card__body p {color:var(--muted)}
+#studio.studio {background:var(--atelier-studio);padding-block:clamp(52px,6vw,94px);color:var(--atelier-ink)}
+#studio .studio__intro h2 em,#stitching #craftTitle em,#visit #visitTitle em {color:var(--atelier-accent)}
+#studio .studio__intro p,#studio .studio__kicker {color:var(--muted)}
+#studio .studio__form,#studio .slip {background:#FFFCF8;border:1px solid var(--line);border-radius:2px;box-shadow:none;color:var(--atelier-ink)}
+#studio .slip__canvas {background:#F3EEE7;border-radius:0}
+#studio .studio__form h3,#studio .studio__form legend,#studio .studio__form label,#studio .slip__head b {color:var(--atelier-ink)}
+#studio .studio__step-tab {border-radius:2px}
+#studio .studio__step-tab[aria-selected=true] {color:var(--atelier-accent);border-color:var(--atelier-coral)}
+#studio .studio__custom-colour {background:var(--atelier-ivory);border-radius:2px;border-color:var(--line)}
+#studio .studio__next {background:var(--atelier-ink);color:#fff;border-radius:2px}
+#stitching.craft.sec {background:var(--atelier-sand);padding-block:clamp(52px,6vw,92px);color:var(--atelier-ink)}
+#stitching .craft__lead,#stitching .craft__aside,#stitching .craft__service,#stitching .craft__service h3,#stitching .journey h3,#stitching .rates h3 {color:var(--atelier-ink)}
+#stitching .craft__service {background:transparent;border-color:var(--line);border-radius:0;box-shadow:none}
+#stitching .craft__link,#stitching .section-kicker {color:var(--atelier-accent)}
+#stitching .journey {background:var(--atelier-ivory);border:1px solid var(--line);border-radius:2px;box-shadow:none}
+#stitching .spb-thread-active .journey__steps li>span {background:var(--atelier-ivory)}
+#visit.visit {background:var(--atelier-blush);padding-block:clamp(54px,6vw,92px);color:var(--atelier-ink)}
+#visit .visit__header p,#visit .contact {color:var(--muted)}
+#visit .enquiry {background:var(--atelier-studio);color:var(--atelier-ink);border:1px solid var(--line);border-radius:2px;box-shadow:none}
+#visit .enquiry h3 {color:var(--atelier-ink)}
+#visit .enquiry h3 em,#visit .enquiry__kicker {color:var(--atelier-accent)}
+#visit .visit__photo {border-radius:2px}
+.foot {background:var(--atelier-ink);color:var(--atelier-ivory)}
+.foot a,.foot .brand__name {color:var(--atelier-ivory)}
+@media (max-width:1000px) {
+ .top .nav a {padding-inline:8px;font-size:12px}
+ .hero.hero--immersive .hero__copy {width:50%}
+ .hero.hero--immersive .hero__copy h1 {font-size:clamp(3rem,6.8vw,5rem)}
+ .spb-garment-chooser .spb-garment-grid {grid-auto-columns:minmax(165px,27%)}
+}
+@media (max-width:760px) {
+ .top .top__pill {height:60px;width:calc(100% - 2 * var(--gut));gap:8px}
+ .top .mark {width:32px;height:32px}
+ .top .brand__name {font-size:15px;letter-spacing:.1em}
+ .hero.hero--editorial.hero--immersive {min-height:0;padding:90px 0 56px;display:flex;flex-direction:column}
+ .hero.hero--immersive .hero__scene {position:relative;inset:auto;order:2;width:100%;height:clamp(260px,75vw,440px);margin-top:28px}
+ .hero.hero--immersive .hero__scene-image {height:100%;width:100%;object-position:50% 42%}
+ .hero.hero--immersive .hero__grid {display:block;min-height:0;padding:0;order:1}
+ .hero.hero--immersive .hero__copy {width:100%;max-width:100%;padding:0}
+ .hero.hero--immersive .hero__copy h1 {font-size:clamp(3.35rem,11.5vw,4.8rem);max-width:12ch}
+ .hero.hero--immersive .hero__cta {gap:8px}
+ .hero.hero--immersive .hero__cta .btn {white-space:normal;text-align:center;font-size:12px}
+ .hero.hero--immersive::after {height:25px}
+ #collections.sec {padding-top:32px}
+ .spb-garment-chooser .spb-garment-grid {grid-auto-columns:minmax(144px,47%);gap:12px}
+ #collections .spb-styles::before {inset:0 calc(-1 * var(--gut) - 2px)}
+ #collections .spb-style-card__body {min-height:145px}
+ #studio.studio,#stitching.craft.sec,#visit.visit {padding-block:42px}
+}
+@media(prefers-reduced-motion:reduce){.hero.hero--immersive .hero__copy>*{animation:none!important}}
+
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -78,8 +205,8 @@
     </div>
     <div class="wrap hero__grid">
       <div class="hero__copy">
-        <p class="hero__place">Custom stitching <span aria-hidden="true">·</span> Timeless styles</p>
-        <h1 id="heroTitle">Ethnic wear,<em>tailored for you.</em></h1>
+        <p class="hero__place">Custom stitching studio <span aria-hidden="true">·</span> Tandur</p>
+        <h1 id="heroTitle">Made for you.<em>Crafted with care.</em></h1>
         <p class="hero__lede">From everyday kurtis to festive lehengas, we stitch the styles you love to fit your wardrobe, your way.</p>
         <div class="hero__benefits" aria-label="What SP Boutique offers">
           <span>Custom stitching</span>
@@ -100,7 +227,7 @@
   <section class="sec" id="collections">
     <div class="wrap">
       <div class="sec__head">
-        <h2>Collections</h2>
+        <h2>Explore your style.</h2>
         <p>Photos show the style of each design. Fabric, colour and work are decided with you, so we share the price on WhatsApp.</p>
       </div>
       <!-- SP Boutique / Phase A ten-image chooser (concept designs, not inventory) -->
