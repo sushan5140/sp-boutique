@@ -149,6 +149,28 @@ body {background:var(--atelier-ivory);color:var(--atelier-ink);font-family:var(-
 @media(prefers-reduced-motion:reduce){.hero.hero--immersive .hero__copy>*{animation:none!important}}
 
 </style>
+<style id="atelier-v2-new-hero">
+/* V2: independent hero layout. No portrait, old visual component or fake cloth.
+   The static colour field is reserved for the later cloth animation. */
+.atelier-hero {position:relative;isolation:isolate;background:var(--atelier-ivory);padding:clamp(104px,9vw,142px) 0 clamp(48px,5vw,75px);overflow:hidden}
+.atelier-hero__layout {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);align-items:center;gap:clamp(24px,4vw,62px)}
+.atelier-hero__copy {min-width:0;padding:clamp(22px,4vw,64px) 0;position:relative;z-index:1}
+.atelier-hero__kicker {font:600 11px/1.5 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--atelier-ink);margin-bottom:23px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.atelier-hero__kicker::before {content:"";width:27px;height:1px;background:var(--atelier-accent);display:block}
+.atelier-hero h1 {font:500 clamp(3.3rem,6.3vw,6.8rem)/.91 var(--display);letter-spacing:-.045em;color:var(--atelier-ink);text-wrap:normal;margin:0}
+.atelier-hero h1 em {display:block;color:var(--atelier-accent);font-weight:500;margin-top:.08em}
+.atelier-hero__lede {max-width:40ch;margin-top:27px;color:var(--muted);font-size:clamp(15px,1.2vw,18px);line-height:1.65}
+.atelier-hero__actions {display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.atelier-hero__actions .btn {font-size:13px;min-height:48px;padding-inline:18px}
+.atelier-hero__sign {margin-top:26px;font:500 10px/1.6 var(--body);text-transform:uppercase;letter-spacing:.14em;color:var(--muted)}
+.atelier-hero__stage {position:relative;min-height:clamp(390px,42vw,600px);isolation:isolate;background:var(--atelier-linen);overflow:hidden;align-self:stretch}
+.atelier-hero__colour-field {position:absolute;inset:0 0 0 49%;background:var(--atelier-coral)}
+.atelier-hero__arch {position:absolute;inset:11% 11% 0 14%;background:var(--atelier-sand);border-radius:50% 50% 0 0 / 44% 44% 0 0;border:1px solid rgba(41,39,36,.08)}
+.atelier-hero__folio {position:absolute;z-index:1;bottom:22px;left:24px;right:24px;display:flex;justify-content:space-between;font:600 10px/1 var(--body);letter-spacing:.18em;color:var(--atelier-ink)}
+.atelier-hero::after {content:"";position:absolute;bottom:-1px;left:-5%;width:110%;height:clamp(16px,2vw,32px);background:var(--atelier-linen);border-radius:52% 48% 0 0 / 70% 100% 0 0;pointer-events:none}
+@media(max-width:900px){.atelier-hero__layout{gap:24px}.atelier-hero h1{font-size:clamp(3rem,6.5vw,5.2rem)}.atelier-hero__actions .btn{font-size:12px;padding-inline:13px}}
+@media(max-width:760px){.atelier-hero{padding:88px 0 42px}.atelier-hero__layout{grid-template-columns:1fr;gap:24px}.atelier-hero__copy{padding:0}.atelier-hero h1{font-size:clamp(3.35rem,11.5vw,5.3rem)}.atelier-hero__stage{min-height:clamp(220px,55vw,380px)}.atelier-hero__actions .btn{white-space:normal;text-align:center}.atelier-hero__folio{bottom:16px;left:16px;right:16px}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -197,29 +219,24 @@ body {background:var(--atelier-ivory);color:var(--atelier-ink);font-family:var(-
 
 <main id="main">
 
-  <!-- ============ HERO — APPROVED EDITORIAL 19 NOV 2026 ============ -->
-  <section class="hero hero--editorial hero--immersive" id="home" aria-labelledby="heroTitle">
-    <div class="hero__scene" aria-hidden="true">
-      <img class="hero__scene-image" src="assets/hero/editorial-portrait.svg"
-           alt="" width="951" height="850" fetchpriority="high" decoding="async">
-    </div>
-    <div class="wrap hero__grid">
-      <div class="hero__copy">
-        <p class="hero__place">Custom stitching studio <span aria-hidden="true">·</span> Tandur</p>
+  <!-- ============ V2 HERO / STATIC COMPOSITION ============ -->
+  <section class="atelier-hero" id="home" aria-labelledby="heroTitle">
+    <div class="wrap atelier-hero__layout">
+      <div class="atelier-hero__copy">
+        <p class="atelier-hero__kicker">Custom stitching studio <span aria-hidden="true">—</span> Tandur</p>
         <h1 id="heroTitle">Made for you.<em>Crafted with care.</em></h1>
-        <p class="hero__lede">From everyday kurtis to festive lehengas, we stitch the styles you love to fit your wardrobe, your way.</p>
-        <div class="hero__benefits" aria-label="What SP Boutique offers">
-          <span>Custom stitching</span>
-          <span>Embroidery work</span>
-          <span>Made for your fit</span>
-        </div>
-        <div class="hero__cta">
+        <p class="atelier-hero__lede">From everyday kurtis to festive lehengas, we stitch the styles you love to fit your wardrobe, your way.</p>
+        <div class="atelier-hero__actions">
           <a class="btn btn--navy" href="#collections">Explore collections <span aria-hidden="true">↗</span></a>
           <a class="btn btn--ring" href="#studio">Create your outfit <span aria-hidden="true">↗</span></a>
         </div>
-        <p class="hero__sign">Tailored in Tandur. Worn everywhere.</p>
+        <p class="atelier-hero__sign">Tailored in Tandur. Worn everywhere.</p>
       </div>
-
+      <div class="atelier-hero__stage" aria-hidden="true">
+        <div class="atelier-hero__colour-field"></div>
+        <div class="atelier-hero__arch"></div>
+        <div class="atelier-hero__folio"><span>SP / ATELIER</span><span>01</span></div>
+      </div>
     </div>
   </section>
 
